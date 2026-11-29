@@ -67,6 +67,28 @@ function onScroll(){
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener("resize",onScroll);onScroll();
 
+
+/* ---------- voyage lane ---------- */
+(function(){
+const list=DATA.workshops.slice(0,4);
+const lane=document.createElement("div");lane.className="voyage";lane.setAttribute("aria-label","Workshop treasure chests");
+const fr=[.2,.4,.6,.8];
+lane.innerHTML=list.map((w,i)=>`<a class="vchest" data-f="${fr[i]}" href="workshop.html?id=${w.id}" aria-label="Open workshop ${w.name}"><svg viewBox="0 0 64 56" aria-hidden="true"><ellipse class="glow" cx="32" cy="22" rx="26" ry="14" fill="#ffd36b" opacity=".6"/><rect x="6" y="24" width="52" height="28" rx="4" fill="#7a4a1c" stroke="#3a210b" stroke-width="2"/><rect x="6" y="34" width="52" height="5" fill="#b8860b"/><g class="lid"><path d="M6 24 Q6 6 32 6 Q58 6 58 24Z" fill="#8f5a24" stroke="#3a210b" stroke-width="2"/><rect x="6" y="18" width="52" height="4" fill="#b8860b"/></g><rect x="28" y="30" width="8" height="10" rx="2" fill="#ffd36b" stroke="#3a210b"/></svg><b>${w.name.split(":")[0]}</b><span>Open</span></a>`).join("")+`<div class="vship">${Art.ship()}</div>`;
+document.body.appendChild(lane);
+const vs=lane.querySelector(".vship"),ch=[...lane.querySelectorAll(".vchest")];
+function place(){
+  const H=document.documentElement.scrollHeight;lane.style.height=H+"px";
+  const sh=vs.offsetHeight||120,y0=110,y1=Math.max(y0+300,H-620),span=y1-y0;
+  ch.forEach(c=>{c.dataset.y=y0+span*c.dataset.f;c.style.top=(+c.dataset.y+sh*.55)+"px"});
+  const max=H-innerHeight,p=q.get("p")!==null?+q.get("p"):(max>0?Math.min(1,scrollY/max):1);
+  const y=y0+p*span;vs.style.transform=`translateY(${y}px)`;
+  ch.forEach(c=>c.classList.toggle("open",y>=+c.dataset.y-20));
+}
+let t=false;addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(()=>{place();t=false})}},{passive:true});
+addEventListener("resize",place);addEventListener("load",place);place();setTimeout(place,600);
+if(q.get("y")){setTimeout(()=>{document.documentElement.style.scrollBehavior="auto";scrollTo({top:+q.get("y"),behavior:"instant"});place()},300)}
+})();
+
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 function reveals(){$$(".reveal:not(.in)").forEach(el=>io.observe(el))}
