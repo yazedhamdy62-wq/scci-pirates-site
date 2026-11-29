@@ -73,7 +73,7 @@ addEventListener("resize",onScroll);onScroll();
 const list=DATA.workshops.slice(0,4);
 const lane=document.createElement("div");lane.className="voyage";lane.setAttribute("aria-label","Workshop treasure chests");
 const fr=[.2,.4,.6,.8];
-lane.innerHTML=list.map((w,i)=>`<a class="vchest" data-f="${fr[i]}" href="workshop.html?id=${w.id}" aria-label="Open workshop ${w.name}"><svg viewBox="0 0 64 56" aria-hidden="true"><ellipse class="glow" cx="32" cy="22" rx="26" ry="14" fill="#ffd36b" opacity=".6"/><rect x="6" y="24" width="52" height="28" rx="4" fill="#7a4a1c" stroke="#3a210b" stroke-width="2"/><rect x="6" y="34" width="52" height="5" fill="#b8860b"/><g class="lid"><path d="M6 24 Q6 6 32 6 Q58 6 58 24Z" fill="#8f5a24" stroke="#3a210b" stroke-width="2"/><rect x="6" y="18" width="52" height="4" fill="#b8860b"/></g><rect x="28" y="30" width="8" height="10" rx="2" fill="#ffd36b" stroke="#3a210b"/></svg><b>${w.name.split(":")[0]}</b><span>Open</span></a>`).join("")+`<div class="vship">${Art.ship()}</div>`;
+lane.innerHTML=list.map((w,i)=>`<a class="vchest" data-f="${fr[i]}" href="workshop.html?id=${w.id}" aria-label="Open workshop ${w.name}"><div class="vmon">${Art.monsters[w.monster]}</div><b>${w.name.split(":")[0]}</b><span>Open</span></a>`).join("")+`<div class="vship">${Art.ship()}</div>`;
 document.body.appendChild(lane);
 const vs=lane.querySelector(".vship"),ch=[...lane.querySelectorAll(".vchest")];
 function place(){
