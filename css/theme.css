@@ -9,21 +9,22 @@
 }
 /* ---------- dark mode: same palette, night version ---------- */
 [data-theme="dark"]{
-  --page-bg:radial-gradient(circle at 30% 40%,#14143a 0%,#0b0b25 55%,#07071a 100%);
-  --text-main:#f0d9b0;
-  --color-primary:#e85d6d; --color-primary-dark:#f08a96; --color-primary-hover:#f6a1aa;
-  --color-gray-dark:#cdbfa6; --color-gray-medium:#a89c88;
-  --card-bg:#12123a; --card-border:#26266a; --card-header-bg:#1b1b52;
-  --soft:#12123a; --color-parchment:#0e0e30; --color-secondary:#8e8eff; --color-secondary-very-light:#1b1b52;
-  --sea-1:#17317a; --sea-2:#07072e; --sea-3:#03031a;
-  --border-light:#26266a;
+  --page-bg:#150b05;
+  --text-main:#f4c99a;
+  --color-primary:#ffb4a6; --color-primary-dark:#ffb4a6; --color-primary-hover:#ffc9bf;
+  --color-gray-dark:#d9c3a3; --color-gray-medium:#a8927a;
+  --card-bg:#22140a; --card-border:#3b2614; --card-header-bg:#2d1b0d;
+  --soft:#22140a; --color-parchment:#1b0f07; --color-secondary:#f4c99a; --color-secondary-very-light:#2d1b0d;
+  --sea-1:#5a3412; --sea-2:#2a1608; --sea-3:#150b05;
+  --border-light:#3b2614;
 }
 body{background:var(--page-bg);background-attachment:fixed;min-height:100vh;padding-bottom:90px}
-[data-theme="dark"] header{background-image:none;background-color:#0e0e30;box-shadow:0 2px 12px rgba(0,0,0,.6)}
-[data-theme="dark"] .navLinks a,[data-theme="dark"] .logo h1{color:#f0d9b0}
-[data-theme="dark"] .burger-line{background:#f0d9b0}
-[data-theme="dark"] .btn-primary{background:linear-gradient(135deg,#c52525,#851919)}
-[data-theme="dark"] i{color:#8e8eff}
+[data-theme="dark"] header{background-image:none;background-color:#1b0f07;border-bottom:1px solid #3b2614;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+[data-theme="dark"] .navLinks a,[data-theme="dark"] .logo h1{color:#f4c99a}
+[data-theme="dark"] .burger-line{background:#f4c99a}
+[data-theme="dark"] .btn-primary{background:#ffb4a6;color:#2a0e08}
+[data-theme="dark"] footer.pirate{background:#450d0d}
+[data-theme="dark"] i{color:#f4c99a}
 p{text-transform:none}   /* readable paragraphs; headings keep the capitalised pirate feel */
 
 /* ---------- header ---------- */
@@ -170,3 +171,21 @@ footer.pirate{margin-top:0;background:none}
 .still *{transition:none!important}.still .reveal{opacity:1;transform:none}
 .wk-card>div{min-width:0}.wk-card h3{font-size:2.2rem}
 .wk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+
+/* ---------- voyage lane: big ship descends on the right, treasure chests = workshops ---------- */
+.voyage{position:absolute;top:0;right:0;width:190px;height:100%;pointer-events:none;z-index:30}
+.vship{position:absolute;right:10px;top:0;width:172px;will-change:transform;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.vship svg{width:100%;display:block;animation:rock 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.vchest{position:absolute;right:16px;width:150px;pointer-events:auto;text-align:center;text-decoration:none;color:var(--text-main);transition:transform .5s,filter .5s;filter:grayscale(.5) brightness(.85)}
+.vmon{color:var(--color-primary-dark);width:120px;height:84px;margin:0 auto;transform:translateY(14px) scale(.85);opacity:.55;transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .6s}
+.vmon svg{width:100%;height:100%;display:block}
+[data-theme="dark"] .vmon{color:#f4c99a}
+.vchest.open .vmon{transform:none;opacity:1;animation:rock 3.2s ease-in-out infinite}
+.vchest b{display:block;font-size:12px;line-height:1.2;margin:4px 0;font-weight:400;font-family:inherit}
+.vchest span{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:var(--color-primary);color:#fff;font-family:inherit}
+[data-theme="dark"] .vchest span{color:#2a0e08}
+.vchest.open{filter:none}
+.vchest:hover span,.vchest:focus-visible span{outline:2px solid var(--color-primary)}
+@media(min-width:900px){main{padding-right:170px}}
+@media(max-width:899px){.voyage{width:88px}.vship{width:78px;right:6px}.vchest{width:84px;right:2px}.vmon{width:76px;height:54px}.vchest b{font-size:9.5px}.vchest span{font-size:9px;padding:2px 7px}main{padding-right:80px}}
+@media(prefers-reduced-motion:reduce){.vship svg{animation:none}}
