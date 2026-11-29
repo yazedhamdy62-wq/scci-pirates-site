@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | SCCI</title>
+<meta name="description" content="SCCI student activity: workshops, crew and events, pirate style.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("scci-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body data-page="gallery">
+<main>
+<section class="section" style="margin-top:2rem"><span class="eyebrow">Memories</span><h1 style="margin-top:1rem!important">Gallery</h1>
+ <p class="lead">Moments from past voyages. Tap a picture to see it bigger.</p><div class="filters" id="gal-filters"></div><div class="gallery" id="gal"></div></section>
+<div class="lightbox" id="lightbox"><div class="box"></div></div>
+</main>
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
