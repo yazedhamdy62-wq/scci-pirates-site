@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | SCCI</title>
+<meta name="description" content="SCCI student activity: workshops, crew and events, pirate style.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("scci-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body data-page="home">
+<main>
+<section class="hero">
+ <div><span class="eyebrow" style="text-align:left">Ahoy, student</span><h1>Learn. Build. Share.</h1>
+ <p>SCCI is a student crew running workshops across the sea of technology. Pick a route, meet the crew, and bring a friend.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="workshops.html">See workshops</a><a class="btn btn-outline" href="crew.html">Meet the crew</a></div></div>
+ <div class="art" id="hero-art"></div></section>
+<div class="section-divider"></div>
+<section class="section"><h2>Workshops ahead</h2><p class="lead">Every workshop is guarded by its own sea monster. Be brave.</p>
+ <div class="cards-grid wk-grid" id="home-wk"></div><div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="workshops.html">All workshops</a></div></section>
+<section class="section"><h2>Our crew</h2><p class="lead">The people who make the voyage happen.</p>
+ <div class="cards-grid" id="home-crew"></div></section>
+</main>
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
